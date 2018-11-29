@@ -6,9 +6,6 @@ Among all of the condition groups, if any condition group is _true_, then the Re
 
 There are currently eight different condition types. Let's look at all of them.
 
-## Day of Week Conditions
-Day of week conditions allow you to create triggers for certain days of the week, and in particular, on certain days of the month. This allows you to trigger, for example, every Monday, Wednesday, and Friday; or every 2nd Sunday. Simply select the days of the week on which the condition should be true, and select the ordinal for the day, which is "Every" by default, but can also be one of "First", "Second", "Third", "Fourth", "Fifth" or "Last".
-
 ## Sunrise/Sunset Conditions
 The Sunrise/Sunset conditions allow you to create a condition that is active (true) before or after sunrise or sunset, or between sunrise and sunset (or the reverse, for an overnight period). The before and after conditions are equivalent to between conditions, with the start or end condition being midnight, respectively. That is, "before sunset" is equivalent to "between midnight and sunset". The before and after conditions, therefore, operate within the context of a day.
 
