@@ -28,15 +28,3 @@ They also keep a Runtime variable (in service urn:toggledbits-com:serviceId:Reac
 
 ## Reacting to Reactors Externally
 ReactorSensors can be used in conditions by other ReactorSensors. Caution should be used, however, to avoid creating "loops" where two ReactorSensors alternately trip and untrip each other at machine speed. Reactor has built-in rate limiting of both the update frequency and trip-change rate, and will throttle the sensor if either rate exceeds set thresholds (default 30 updates or 5 tripped state changes per minute; configurable via direct variable access).
-
-## Status Display
-To help you visualize your conditions, a ReactorSensor's device control panel shows a status display with all of the configured condition groups and their respective conditions. Each condition line shows the condition as configured, as well as the current value for the condition, whether or not the condition is currently matched (true), and the date/time at which the last change in match state occurred. If all conditions within a condition group are met, the background color of the condition group is light green; otherwise, it is white.
-
-Highlighted Group
-
-In the above image, the first group's conditions are both met, so this group is highlighted (and the ReactorSensor is therefore tripped).
-
-If your ReactorSensor also contains variables (defined by expressions, see Variables & Expressions, above), an addition section will display the name, expression, and most recent value for each.
-
-## Reactor's State Variables and Actions
-Advanced Luup users may be interested in the services, actions, and state variables that Reactor creates and uses. See 
