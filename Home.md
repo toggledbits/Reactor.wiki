@@ -15,6 +15,7 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
 * [Backup and Restore](Backup-&-Restore)
 * [Service](Service-Definition)
 * [Other Features](#otherfeatures)
+* [Support & Suggestions](Support-&-Suggestions)
 
 <a name="whatcanido"/>
 ## What Can I Do with Reactor?
