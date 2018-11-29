@@ -5,7 +5,7 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
 ##### Table of Contents
 [Reactor Wiki](Home)
 [What Can I Do with Reactor](#whatcanido)  
-[Installation]()
+[Installation](Installation)
 [Other Features](#otherfeatures)
 
 <a name="whatcanido"/>
