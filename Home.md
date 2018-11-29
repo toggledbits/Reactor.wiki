@@ -44,10 +44,5 @@ If your ReactorSensor also contains variables (defined by expressions, see Varia
 ## Reactor's State Variables and Actions
 Advanced Luup users may be interested in the services, actions, and state variables that Reactor creates and uses. See Reactor Services.
 
-## Backup and Restore
-The master Reactor device has, in its control panel, options for backing up and restoring the entire set of ReactorSensors' conditions. When the Backup Now button is clicked, the current sensor configurations are written to a file named reactor-config-backup.json. A link is provided so that you can download this file and store it locally, which is recommended, in case your Vera storage becomes corrupted. If a backup is not saved elsewhere than on the Vera, a factory reset or replacement of the Vera would lose the only backup available, and require the user to rebuild all ReactorSensors manually.
-
-The Restore button restores the configuration in the current (on-Vera) version of reactor-config-backup.json, if it exists. If the user wishes to restore a different backup, make a copy of the file to be restored and name it (exactly) reactor-config-backup.json, and then upload it to the Vera using the Apps > Develop apps > Luup files uploader, and then proceed with the restore.
-
 ## Support & Suggestions
 If you need support or have a suggestion, please post in the Reactor board in the Vera forums.
