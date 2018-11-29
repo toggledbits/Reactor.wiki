@@ -42,7 +42,4 @@ In the above image, the first group's conditions are both met, so this group is 
 If your ReactorSensor also contains variables (defined by expressions, see Variables & Expressions, above), an addition section will display the name, expression, and most recent value for each.
 
 ## Reactor's State Variables and Actions
-Advanced Luup users may be interested in the services, actions, and state variables that Reactor creates and uses. See Reactor Services.
-
-## Support & Suggestions
-If you need support or have a suggestion, please post in the Reactor board in the Vera forums.
+Advanced Luup users may be interested in the services, actions, and state variables that Reactor creates and uses. See 
