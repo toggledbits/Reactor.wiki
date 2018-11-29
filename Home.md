@@ -10,7 +10,9 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
   * [Conditions](Conditions)
   * [Expressions](Expressions-&-Variables)
   * [Activities](Activities)
-* [Services](Services)
+* [Status Display](Status-Display)
+* [Backup and Restore](#)
+* [Service](Service-Definition)
 * [Other Features](#otherfeatures)
 
 <a name="whatcanido"/>
