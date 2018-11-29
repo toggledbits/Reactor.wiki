@@ -8,7 +8,7 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
 * [Installation](Installation)
 * [Configuration](Configuration_Overview)
   * [Conditions](Conditions)
-  * [Expressions](Variables & Expressions)
+  * [Expressions](Expressions-&-Variables)
   * [Activities](Activities)
 * [Services](Services)
 * [Other Features](#otherfeatures)
