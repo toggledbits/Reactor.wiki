@@ -45,25 +45,6 @@ The stopPriorScenes option controls whether the current task list of running sce
 
 `luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum=15, Options={ stopPriorScenes=true } }, reactor_device_number )`
 
-Here is sample scene Lua:
-
-`if reactor_ext_arg ~= nil then
-    luup.log("I am a scene being run by Reactor! My name is " .. reactor_ext_arg)
-else
-    luup,log("I am a scene being run by Vera's default scene runner.")
-end
-return true`
-
-If the above code is run by the following action call:
-
-`luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum=15, Options={ externalArgument="Boris" } }, reactor_device_number )`
-
-...then the logged message will be "I am a scene being run by Reactor! My name is Boris". If the same scene is run using the standard Luup/Vera scene action:
-
-`luup.call_action( "urn:micasaverde-com:serviceId:HomeAutomationGateway1", "RunScene", { SceneNum=15 }, 0 )`
-
-....then the logged message will be "I am a scene being run by Vera's default scene runner."
-
 ### AddSensor
 The "AddSensor" action (in service urn:toggledbits-com:serviceId:Reactor), which takes no parameters, creates a new ReactorSensor. This always causes a Luup reload (part of the process of creating a child device in Luup). It is not normally called directly--this action can be performed by using the "Add Sensor" button the Reactor root device's control panel.
 
