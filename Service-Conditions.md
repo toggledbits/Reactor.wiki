@@ -25,3 +25,6 @@ The "Repeats" option allows the condition to become true only if the service sta
 
 ### Latched Service Conditions
 The "Latch" option fixes the state of a condition, when met, to true until the group of which that condition is a member becomes false, even if the condition test becomes false. It must be used with at least one non-latched condition in the same group, because the non-latched condition is what resets the latched conditions--if you don't have an unlatched condition to reset the latched conditions, the latched conditions will stay latched forever (even if you manually untrip the ReactorSensor).
+
+## Reacting to Reactors
+ReactorSensors can be used in conditions by other ReactorSensors. Caution should be used, however, to avoid creating "loops" where two ReactorSensors alternately trip and untrip each other at machine speed. Reactor has built-in rate limiting of both the update frequency and trip-change rate, and will throttle the sensor if either rate exceeds set thresholds (default 30 updates or 5 tripped state changes per minute; configurable via direct variable access).
