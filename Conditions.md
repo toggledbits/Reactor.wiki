@@ -10,5 +10,6 @@ There are currently eight different condition types:
 * [Day of Week](Weekday-Condition) - Test the current day;
 * [Sunrise/Sunset](Sunrise-Sunset-Condition) - Test the current time against dawn and disk;
 * [Time Interval](Time-Interval-Condition) - Trigger at a fixed, recurring interval;
+* [House Mode](House-Mode-Condition) - Respond to a change in the house mode;
 * [Luup Reload](Other-Conditions) - Respond to Luup restarting/the controller rebooting;
 * [Comment](Comment) - Just text to help you remember what you did.
