@@ -4,4 +4,11 @@ Conditions are organized into one or more _condition groups_. You may create as 
 
 Among all of the condition groups, if any condition group is _true_, then the ReactorSensor will be tripped. This is a boolean `OR` operation. That is, if there are three condition groups G1, G2, and G3, the ReactorSensor will be tripped when `G1 OR G2 OR G3` yields _true_.
 
-There are currently eight different condition types. Let's look at all of them.
+There are currently eight different condition types:
+* [Service](Service-Condition) - Test the various states of devices (e.g. light on/off, volume level, motion detected);
+* [Date/Time](Date-Time-Condition) - Test the current date and time;
+* [Day of Week](Weekday-Condition) - Test the current day;
+* [Sunrise/Sunset](Sunrise-Sunset-Condition) - Test the current time against dawn and disk;
+* [Time Interval](Time-Interval-Condition) - Trigger at a fixed, recurring interval;
+* [Luup Reload](Other-Conditions) - Respond to Luup restarting/the controller rebooting;
+* [Comment](Comment) - Just text to help you remember what you did.
