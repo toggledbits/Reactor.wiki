@@ -17,7 +17,7 @@ There are currently eight different condition types:
 ## Edge-driven
 Reactor's condition results and state changes are edge-driven, which is to say, they respond to _changes in state_, not the states themselves. 
 
-On individual conditions, this means that if a condition is _true_ as a result of its operation, it is not "more true" if the underlying value changes and still results in a _true_ evaluation result. For example, if the test expression is "CurrentTemperature > 50", and the sensor reports 49 first, and then 50, the Reactor condition will become true and Reactor marks the time of the change at that moment. If the sensor then later reports 51, the condition test is still _true_, but that is not a change in test result, even though the input changed, so the condition time is not modified.
+On individual conditions, this means that if a condition is _true_ as a result of its operation, it is not "more true" if the underlying value changes and still results in a _true_ evaluation result. For example, if the test expression is "CurrentTemperature >= 50", and the sensor reports 49 first, and then 50, the Reactor condition will change from _false_ to _true_ and Reactor marks the time of the change at that moment. If the sensor then later reports 51, the condition test is still _true_, but that is not a change in condition state, so the condition time is not modified.
 
 At a group level, Reactor handles the overall group state the same as individual condition states: the _change_ marks time, but a subsequent evaluation yielding the same result (no change) does not modify the time.
 
