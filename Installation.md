@@ -1,0 +1,2 @@
+Reactor can be installed via the "Install Apps" function in the Vera UI (it's available in the Vera Plugin Markeplace, just search for "Reactor"). Reactor can also be installed via the Alternate App Store (aka AltAppStore) under ALTUI, which has available all released versions as well as the current stable development release (for you that like to live on the edge). Reactor can also be installed by directly downloading any release or branch from the project's Github repository (see the README file there for instructions).
+
