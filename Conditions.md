@@ -13,3 +13,12 @@ There are currently eight different condition types:
 * [House Mode](House-Mode-Conditions) - Respond to a change in the house mode;
 * [Luup Reload](Other-Conditions) - Respond to Luup restarting/the controller rebooting;
 * [Comment](Other-Conditions) - Just text to help you remember what you did.
+
+## Edge-driven
+Reactor's condition results and state changes are edge-driven, which is to say, they respond to _changes in state_, not the states themselves. 
+
+On individual conditions, this means that if a condition is _true_ as a result of its operation, it is not "more true" if the underlying value changes and still results in a _true_ evaluation result. For example, if the test expression is "CurrentTemperature > 50", and the sensor reports 49 first, and then 50, the Reactor condition will become true and Reactor marks the time of the change at that moment. If the sensor then later reports 51, the condition test is still _true_, but that is not a change in test result, even though the input changed, so the condition time is not modified.
+
+At a group level, Reactor handles the overall group state the same as individual condition states: the _change_ marks time, but a subsequent evaluation yielding the same result (no change) does not modify the time.
+
+Reactor itself, then, behaves similarly. Once tripped, it does not trip again if its underlying condition or condition groups change, but still leave at least one group _true_. That is, in a ReactorSensor with two groups A and B both starting from _false_, when A goes _true_, the ReactorSensor will trip and run its activities. If A later goes _false_, but in the same update B goes _true_, then the overall state is still _true_, and the ReactorSensor remains tripped, but does not perform its tripped activities again (although the underlying conditions changed, the state of the ReactorSensor itself did not).
