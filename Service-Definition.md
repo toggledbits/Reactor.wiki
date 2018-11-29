@@ -6,7 +6,7 @@ In addition, ReactorSensors implement a few actions of their own. These provide 
 ### SetEnabled
 The "SetEnabled" action takes a single parameter ("newEnabledValue", 0 or 1) to set whether the ReactorSensor is enabled or not. When disabled, a ReactorSensor stops updating and evaluating conditions, and will not change its "Tripped" state.
 
-`luup.call_action( "urn:toggledbits-com:serviceId:ReactorSensor", "SetEnabled", { "newEnabledValue": 0 }, device_number )`
+`luup.call_action( "urn:toggledbits-com:serviceId:ReactorSensor", "SetEnabled", { newEnabledValue=0 }, device_number )`
 
 ### Reset
 The "Reset" action takes no parameters, and resets the "Tripped" state of the sensor until the next state change and condition evaluation occurs.
