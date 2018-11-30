@@ -41,4 +41,4 @@ Here are some examples of things you can do with Reactor (many of which would be
 Reactor itself is a single-instance plugin, meaning all ReactorSensors in the system run from a single copy of the Reactor code, making it light on system resources even for large numbers of sensors and logic conditions.
 
 ## Donate to the Project
-Reactor is free, and always will be. Your contributions in support of the project, however, are a big help in both motivation and offsetting some of the expenses related to maintaining this and my other projects (AWS, Github, various developer tools, the Veras I use for testing, etc.). A one-time donation of any amount is appreciated, just [jump over to my web site](https://www.toggledbits.com/donate).
+Reactor is free to use, and always will be. Your contributions in support of the project, however, are a big help in both motivation and offsetting some of the expenses related to maintaining this and my other projects (AWS, Github, various developer tools, the Veras I use for testing, etc.). A one-time donation of any amount is appreciated, just [jump over to my web site](https://www.toggledbits.com/donate).
