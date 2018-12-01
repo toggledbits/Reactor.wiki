@@ -40,7 +40,8 @@ Here are some examples of things you can do with Reactor (many of which would be
 * Reboot your Vera at 5am every Sunday;
 * Temporarily run air conditioning if the humidity in your house exceeds 55%;
 * Close the blinds and turn off your pool equipment if the current weather is "lightning";
-* Put your Nest thermostat in "Home" mode when your house mode is "Away" but your caretaker uses their lock code to open the front door, and then later return the Nest to "Away" mode.
+* Put your Nest thermostat in "Home" mode when your house mode is "Away" but your caretaker uses their lock code to open the front door, and then later return the Nest to "Away" mode;
+* Turn off all the lights in the basement when the stairway light it turned on and off twice within 10 seconds.
 
 ## Donate to the Project
 Reactor is free to use, and always will be. Your contributions in support of the project, however, are a big help in both motivation and offsetting some of the expenses related to maintaining this and my other projects (AWS, Github, various developer tools, the Veras I use for testing, etc.). A one-time donation of any amount is appreciated, just [jump over to my web site](https://www.toggledbits.com/donate).
