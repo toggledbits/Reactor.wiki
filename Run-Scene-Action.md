@@ -1,4 +1,4 @@
-The RunScene action pretty much does what it says: runs a selected Vera scene.
+The _Run Scene_ action pretty much does what it says: runs a selected Vera scene.
 
 If the scene contains Lua, the return value of the Lua script determines whether or not the scene actions are run.
 
