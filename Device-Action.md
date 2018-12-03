@@ -1,4 +1,4 @@
-The Device Action action performs an action on a device (who knew?).
+The _Device Action_ action performs an action on a device (who knew?).
 
 When a device is selected, the action menu is updated to reflect the list of actions defined by the services associated with the device. Many devices will have "Common Actions," that are often performed on these devices, and these are promoted to the top of the action menu. Below the common actions, all of the devices associated services and the actions they define are listed.
 
