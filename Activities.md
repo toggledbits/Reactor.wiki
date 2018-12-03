@@ -19,6 +19,15 @@ becomes
 
 luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum=15 }, reactorDevice )
 
+## Version 2.0
+As of version 2.0, Reactor can run actions directly, without relying on Vera scenes. These "activities" are run when the ReactorSensor trips or untrips. The following action types are available:
+* [Device Action](Device-Action) - Run an action on a device (e.g. turn a light on or off, change dimming level or thermostat mode, etc.);
+* [Run Lua](RunLua-Action) - Run a Lua script;
+* [Run Scene](RunScene-Action) - Run a Vera scene;
+* [Delay](Delay-Action) - Delay execution of subsequent actions in the activity;
+* [Change House Mode](Change-House-Mode-Action) - Change the current house mode;
+* [Comment](#comment-action) - A comment to help you document your activity.
+
 ## Limitations
 
 There are two known limitations when Reactor runs the scene actions:
