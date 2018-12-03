@@ -18,3 +18,9 @@ luup.call_action( "urn:micasaverde-com:serviceId:HomeAutomationGateway1", "RunSc
 becomes
 
 luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum=15 }, reactorDevice )
+
+## Limitations
+
+There are two known limitations when Reactor runs the scene actions:
+1. Reactor does not update the scene's "last run" timestamp;
+2. Reactor cannot launch notifications assigned to the scene (there is no API in Vera to do this).
