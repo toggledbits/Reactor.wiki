@@ -1,0 +1,25 @@
+The RunLua action allows you to run a Lua script. This works the same way as scene Lua, except that you can use the RunLua action as often as you want, where you want, not just at the beginning of the activity.
+
+Like scene Lua, your RunLua script must return boolean _true_ or _false_. This return value indicates to Reactor whether or not the remaining actions in the activity should be performed. Returning false stops the activity immediately, and the remaining actions are not executed.
+
+> NOTE: If your script returns nothing, that will be interpreted as _false_ and your activity won't complete. Make sure you return _true_ or _false_ in all code paths out of your script.
+
+### Error Logging
+Errors thrown by your script will be logged both to the Luup log file and the ReactorSensor's event log (which you can see in the Logic Summary, linked from the "Tools" tab of your ReactorSensor).
+
+In addition, the environment provides an override of the Lua print() function that writes arguments to both the Luup log file and the ReactorSensor's event log. This is a handy way to get debug output from your script if you need it, as it's generally easier to find these messages in the event log than it is in the (usually large and verbose) Luup log file.
+
+### Reactor Context
+Your script environment will have a global table named `Reactor` that contains information about the context in which your script is executing. The following subkeys are available in this table:
+
+* `reactor_id` - The device ID of the ReactorSensor in which the script is executing.
+* `groups` - A map in which the keys are group IDs and the values are group status objects describing the state of each condition group; each status object contains a boolean `state` indicating whether the group conditions are current met or not, and `since`, the timestamp of the last change to `state`.
+* `trip` - A map containing group status objects for those groups which last caused the ReactorSensor to trip;
+* `untrip` - A map containing group status objects for those groups which last caused the ReactorSensor to untrip;
+* `script` - The internal name of the running script (for debug purposes);
+* `variables` - A table containing the current values of all expression/variables defined in the ReactorSensor (so you don't need to use `luup.get_variable()` to access them).
+
+### Other RunLua Environment Features
+The RunLua environment shares loaded modules between scripts, so if two of your scripts, whether in the same ReactorSensor or different, `require` a module, that module is loaded only once. This makes the environment more memory-efficient.
+
+The RunLua environment also contains code to warn you if your script accidentally accessing an undeclared variable, or if your script creates a variable without the `local` declaration (i.e. attempts to create a global variable). Global variables are generally to be avoided when possible.
