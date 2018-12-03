@@ -1,6 +1,6 @@
-The RunLua action allows you to run a Lua script. This works the same way as scene Lua, except that you can use the RunLua action as often as you want, where you want, not just at the beginning of the activity.
+The _Run Lua_ action allows you to run a Lua script. This works the same way as scene Lua, except that you can use the RunLua action as often as you want, where you want, not just at the beginning of the activity.
 
-Like scene Lua, your RunLua script must return boolean _true_ or _false_. This return value indicates to Reactor whether or not the remaining actions in the activity should be performed. Returning false stops the activity immediately, and the remaining actions are not executed.
+Like scene Lua, your script must return boolean _true_ or _false_. This return value indicates to Reactor whether or not the remaining actions in the activity should be performed. Returning false stops the activity immediately, and the remaining actions are not executed.
 
 > NOTE: If your script returns nothing, that will be interpreted as _false_ and your activity won't complete. Make sure you return _true_ or _false_ in all code paths out of your script.
 
