@@ -6,6 +6,9 @@ When RunScene is executed, any immediate actions are carried out before Reactor 
 
 If there are delayed action groups waiting to execute for an activity, and the ReactorSensor's state changes and a new activity is run (e.g. the sensor untrips so the untripped activities are launched), all waiting delayed action groups for the prior activity are killed and will not run.
 
+### Importing Scenes
+Version 1.x of Reactor could only run Vera scenes, it didn't have Activities. If you are upgrading to 2.0 from 1.x, you probably have a bunch of scenes you've created just for Reactor. If you wish, you can import these scenes into Reactor, which brings their actions in as part of the current activity. If the Vera scene is then not otherwise needed, you can safely delete it.
+
 ### Limitations
 The RunScene action uses Reactor's internal scene runner to run the Vera scene. This has some advantages (delayed scene groups survive reloads/reboots, for example), but also some minor limitations:
 1. The scene's "last run" timestamp is not updated;
