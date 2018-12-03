@@ -1,0 +1,3 @@
+The Delay action puts a delay in the execution of the activity. You can delay execution relative to the current time, or relative to the time at which the activity started.
+
+Delayed actions in an activity are run unless another activity is started. For example, let's say you have a ReactorSensor with trip actions that turn on a light, delay 60 seconds, and then turn off the light. If your sensor untrips during the 60-second delay period, the turn off of the light will never happen, because the untrip causes the launch of the "untrip actions", which preempt the previously-started trip actions. In this case, you'd want to make sure the light is turned off in your untrip actions as well.
