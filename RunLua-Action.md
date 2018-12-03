@@ -22,4 +22,4 @@ Your script environment will have a global table named `Reactor` that contains i
 ### Other RunLua Environment Features
 The RunLua environment shares loaded modules between scripts, so if two of your scripts, whether in the same ReactorSensor or different, `require` a module, that module is loaded only once. This makes the environment more memory-efficient.
 
-The RunLua environment also contains code to warn you if your script accidentally accessing an undeclared variable, or if your script creates a variable without the `local` declaration (i.e. attempts to create a global variable). Global variables are generally to be avoided when possible.
+The RunLua environment also contains code to warn you if your script accesses an undeclared variable, or if it creates a variable without the `local` declaration (i.e. creates a global variable). Global variables are generally to be avoided when possible.
