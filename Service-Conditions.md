@@ -2,14 +2,21 @@ A Service condition reacts to a change in the value of a state variable associat
 
 This is very similar to scene device triggers in Luup, with one key difference. With scene device triggers, you can only react to the predefined events that are defined for the device, and this is usually a small subset of everything that is available. Reactor allows you to set a condition based on the value of any variable that is set on the device.
 
+## Operators
+The operators should be fairly straight-forward to interpret, but there are a few special ones worth mentioning, and some special cases for the operands:
+* Relational operators >, >=, <, and <= require that the values be numeric; if either value is non-numeric, the result is always _false_;
+* Comparisons == and <> applied to character strings, and the comparisons `starts with`, `ends with` and `contains`, are case-insensitive;
+* The `is TRUE` operator is satisfied when the value is a non-zero number, or any of the strings "y", "yes", "t" or "true" (case-insensitive), and `is FALSE` is satisfied when the value is zero (number) or not one of the foregoing strings;
+* The `changes` operator is satisfied when the variable takes on any value other than its previous value; the condition will remain _true_ for two seconds and resets itself.
+
 ## Service Condition Options
-To the right of the service condition value is a downward-pointing arrow that opens the options pane for the condition. Service conditions currently have four options: sequence restriction, sustain, repeat, and latch.
+To the right of the service condition value is a downward-pointing arrow (chevron) that opens the options pane for the condition. Service conditions currently have four options: sequence restriction, sustain, repeat, and latch.
 
 ![Service Condition Options displayed](https://www.toggledbits.com/sites/default/files/inline-images/Reactor%20Condition%20Options_0.png)
 
 The above image shows the options pane open, with a sequence being set up between the two conditions (Inhibit Switch #3 Status must change to 1 before the VirtualSwitch #14 Status goes to 1 for the group to be successful/true).
 
-The service condition options can be closed (hidden) by clicking the upward-facing arrow that appears below them when the options pane is displayed.
+The service condition options can be closed (hidden) by clicking the upward-facing arrow (chevron) that appears below them when the options pane is displayed.
 
 ### Sequence Restrictions
 The sequence restriction is used when the order of triggering is important to the condition's meaning. For example, let's say we want a ReactorSensor that trips when a door sensor is tripped (door opened) while the house is in Away mode, but not if the door is open when the house enters Away mode (perhaps the door is still open because you haven't left yet). That is, the Away mode transition has to come before the door opening for the condition to be met (true). To implement this, the group would have two conditions. The first would be a House Mode condition for Away mode. The second would be a service condition that matches the Tripped=1 state of the door sensor, plus the selection in the options of the first condition from the "Only after" dropdown. This means that the second condition can only become true if the change of the door sensor's Tripped state from 0 to 1 occurs after the time at which Away mode became active. If the door is already open when the house enters Away mode, the timestamp of the door opening is before that of the house entering Away mode, so the ReactorSensor will not trip. If the door is then closed, and later opens, then the timestamp of that later opening is after that of the house entering Away mode (meeting the "Only after" sequence restriction), so the ReactorSensor does trip. The additional "within" time specification restricts the success of the condition to the sequence of action occurring within the specified number of seconds (e.g. if B comes after A within X seconds); if 0, which is the default, there is no time restriction.
