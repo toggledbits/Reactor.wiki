@@ -11,6 +11,7 @@ There are currently eight different condition types:
 * [Sunrise/Sunset](Sunrise-Sunset-Conditions) - Test the current time against dawn and disk;
 * [Time Interval](Interval-Conditions) - Trigger at a fixed, recurring interval;
 * [House Mode](House-Mode-Conditions) - Respond to a change in the house mode;
+* [Geofence](Geofence-Conditions) - Respond to users entering/leaving geofences;
 * [Luup Reload](Other-Conditions) - Respond to Luup restarting/the controller rebooting;
 * [Comment](Other-Conditions) - Just text to help you remember what you did.
 
