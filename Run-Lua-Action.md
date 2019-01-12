@@ -23,3 +23,8 @@ Your script environment will have a global table named `Reactor` that contains i
 The RunLua environment shares loaded modules between scripts, so if two of your scripts, whether in the same ReactorSensor or different, `require` a module, that module is loaded only once. This makes the environment more memory-efficient.
 
 The RunLua environment also contains code to warn you if your script accesses an undeclared variable, or if it creates a variable without the `local` declaration (i.e. creates a global variable). Global variables are generally to be avoided when possible.
+
+### Enhanced Editor
+Reactor attempts to load the ACE syntax-highlighting editor in the Activities tab for editing _Run Lua_ code. If you do not want to use ACE, you can set the `LoadACE` state variable in the Reactor master device to 0.
+
+You can control the version of ACE that is used, and the source from which it is loaded, by setting the `ACEURL` state variable on the Reactor master device to a full URL of any version of ACE you wish (including code stored on LAN-local servers, so Internet access is not required).
