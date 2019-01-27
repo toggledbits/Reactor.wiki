@@ -21,3 +21,12 @@ Notice we are using two getstate() calls for separate devices in the same expres
 
 ## Other Functions
 The full list of functions can be found in the [LuaXP function library documentation](https://www.toggledbits.com/luaxp/functions).
+
+## Using Expression Results
+Expression results can be used in other expressions by simply referring to the variable by name:
+
+`TempC: getstate( "Multi Temp 1", "urn:upnp-org:serviceId:TemperatureSensor1", "CurrentTemperature" )
+TempF: TempC * 9 / 5 + 32`
+
+Expression results can also be used in the value fields of Conditions, and the parameters of Actions. This is where they are very powerful. For example, you can have an expression compute the desired brightness for a light at a certain time of day, then have an action use that brightness value when turning on a light 
+in response to conditions met. To use a variable in a condition or action, just surround its name in "curly braces", for example: `{brightness}`.
