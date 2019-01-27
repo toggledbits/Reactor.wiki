@@ -18,8 +18,16 @@ Your script environment will have a global table named `Reactor` that contains i
 * `untrip` - A map containing group status objects for those groups which last caused the ReactorSensor to untrip;
 * `script` - The internal name of the running script (for debug purposes);
 * `variables` - A table containing the current values of all expression/variables defined in the ReactorSensor (so you don't need to use `luup.get_variable()` to access them).
+* `dump( var )` - A utility function you can use to return a formatted string representation of a value (e.g. for use in a `print()` or `luup.log()` call); this function stringifies tables in a JSON-like way, so you can see the contents of the table structure rather than Lua's default (not-very-informative) presentation "table: 0x14e123". For fun, try `print(Reactor.dump(luup.devices))` to see a dump of all your device data in the Logic Summary (hint: put the output through jsonlint.com to get a pretty-printed version that humans can more easily read).
 
 ### Other RunLua Environment Features
 The RunLua environment shares loaded modules between scripts, so if two of your scripts, whether in the same ReactorSensor or different, `require` a module, that module is loaded only once. This makes the environment more memory-efficient.
 
 The RunLua environment also contains code to warn you if your script accesses an undeclared variable, or if it creates a variable without the `local` declaration (i.e. creates a global variable). Global variables are generally to be avoided when possible.
+
+### Enhanced Editor
+Reactor attempts to load the ACE syntax-highlighting editor in the Activities tab for editing _Run Lua_ code. If you do not want to use ACE, you can set the `LoadACE` state variable in the Reactor master device to 0.
+
+You can control the version of ACE that is used, and the source from which it is loaded, by setting the `ACEURL` state variable on the Reactor master device to a full URL of any version of ACE you wish (including code stored on LAN-local servers, so Internet access is not required).
+
+You can also control options that are passed to ACE, such as theme. You can set these options by providing a JSON-formatted options structure in the `AceOptions` state variable.

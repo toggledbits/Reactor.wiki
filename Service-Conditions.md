@@ -7,7 +7,7 @@ The operators should be fairly straight-forward to interpret, but there are a fe
 * Relational operators >, >=, <, and <= require that the values be numeric; if either value is non-numeric, the result is always _false_;
 * Comparisons == and <> applied to character strings, and the comparisons `starts with`, `ends with` and `contains`, are case-insensitive;
 * The `is TRUE` operator is satisfied when the value is a non-zero number, or any of the strings "y", "yes", "t" or "true" (case-insensitive), and `is FALSE` is satisfied when the value is zero (number) or not one of the foregoing strings;
-* The `changes` operator is satisfied when the variable takes on any value other than its previous value; the condition will remain _true_ for two seconds and resets itself.
+* The `changes` operator can operate with *terminal values*, or without. If the terminal values are not supplied (left blank), the condition is satisfied (true) when the variable takes on any value other than its previous value; the condition will remain _true_ for two seconds and resets itself. If terminal values are given, then the condition is satisfied when the value changes from the *from* value to the *to* value only; in this case, the condition remains true as long as the value is equal to the *to* terminal value.
 
 ## Service Condition Options
 To the right of the service condition value is a downward-pointing arrow (chevron) that opens the options pane for the condition. Service conditions currently have four options: sequence restriction, sustain, repeat, and latch.
