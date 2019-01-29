@@ -15,7 +15,7 @@ Expressions give you many important benefits. Among the most important is that i
 
 Note that the getstate()'s device argument performs the function of finddevice() internally, so it is not necessary to use both. The whitespace in the example is for clarity only and may be omitted (except for that in the string "Multi Temp 1", which must match exactly any whitespace used in the device name).
 
-> For new players, finding the service ID and variable name can be a little challenging. To make life easier, there's a "getstate() insert tool" that will build and insert a `getstate()` for you. Click the (![material design memory icon](https://www.toggledbits.com/assets/reactor/wiki/md-memory-16x16.png) icon on the expression row to build and insert the function at the expression's current insertion point.
+> For new players, finding the service ID and variable name can be a little challenging. To make life easier, there's a "getstate() insert tool" that will build and insert a `getstate()` for you. Click the ![material design memory icon](https://www.toggledbits.com/assets/reactor/wiki/md-memory-16x16.png) icon on the expression row to build and insert the function at the expression's current insertion point.
 
 Another benefit of expressions is that they allow you to make more complex comparisons than Reactor's intentionally-simple condition editor would otherwise allow. For example, you can compare the value from one device state variable to that of another (which is not possible directly in the condition editor). Let's say we wanted to make a ReactorSensor that trips when the outdoor temperature is 10 or more degrees warmer than the indoor temperature. This takes two simple steps:
 
