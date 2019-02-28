@@ -1,8 +1,8 @@
 The _Run Lua_ action allows you to run a Lua script. This works the same way as scene Lua, except that you can use the RunLua action as often as you want, where you want, not just at the beginning of the activity.
 
-Like scene Lua, your script must return boolean _true_ or _false_. This return value indicates to Reactor whether or not the remaining actions in the activity should be performed. Returning false stops the activity immediately, and the remaining actions are not executed.
+Like scene Lua, if your script returns boolean _false_, execution of the actions in the activity stops at that point. If anything other than boolean _false_ is returned (including nothing), execution continues.
 
-> NOTE: If your script returns nothing, that will be interpreted as _false_ and your activity won't complete. Make sure you return _true_ or _false_ in all code paths out of your script.
+> NOTE: Because Reactor is a plugin, and Vera runs plugins in different sandboxes (environments) from other plugins and startup Lua, globals defined outside of Reactor are not visible to Lua in Reactor. If you have a library of functions you define in your startup Lua, you can convert this code to a Lua module, which can then be used in startup Lua, scene Lua, Reactor Run Lua actions, or anywhere else. See "Converting Startup Lua to a Module" below.
 
 ### Error Logging
 Errors thrown by your script will be logged both to the Luup log file and the ReactorSensor's event log (which you can see in the Logic Summary, linked from the "Tools" tab of your ReactorSensor).
@@ -31,3 +31,6 @@ Reactor attempts to load the ACE syntax-highlighting editor in the Activities ta
 You can control the version of ACE that is used, and the source from which it is loaded, by setting the `ACEURL` state variable on the Reactor master device to a full URL of any version of ACE you wish (including code stored on LAN-local servers, so Internet access is not required).
 
 You can also control options that are passed to ACE, such as theme. You can set these options by providing a JSON-formatted options structure in the `AceOptions` state variable.
+
+## Converting Startup Lua to a Module
+Please refer to this thread: http://forum.micasaverde.com/index.php/topic,122435.msg445855.html#msg445855
