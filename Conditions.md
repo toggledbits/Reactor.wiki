@@ -6,7 +6,7 @@ Conditions are organized into one or more _condition groups_. All ReactorSensors
 * `XOR` - Exactly one of the conditions in the group must be *true* for the group state to be *true*; if none or more than one are *true*, the group state is *false*;
 * `NUL` - The group state is *null*, which means it does not make a contribution to the logic state of its parent group.
 
-The last group operator, `NUL`, is intended to be used with (modular logic)[Modular-Logic]. It is intended to allow you to make condition groups that may referred to by other conditions, but do not pass their own state upward. It has a similar effect to disabling the group, in that disabled groups are treated as if they did not exist, except that disabled groups do not run their condition contents, where `NUL` groups still evaluate all of their conditions.
+The last group operator, `NUL`, is intended to be used with [modular logic](Modular-Logic). It is intended to allow you to make condition groups that may referred to by other conditions, but do not pass their own state upward. It has a similar effect to disabling the group, in that disabled groups are treated as if they did not exist, except that disabled groups do not run their condition contents, where `NUL` groups still evaluate all of their conditions.
 
 As of Reactor 3.0, groups can be nested. This allows very complex logical conditions to be created. The state of the ReactorSensor overall (its _tripped state_) is determined by the state of the root group.
 
