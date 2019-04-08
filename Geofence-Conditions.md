@@ -2,7 +2,7 @@
 
 The Geofence condition type allows you to react to users arriving or departing geofences. A geofence is a virtual perimeter around a point on the globe. Reactor supports the geofences implemented the Vera mobile apps (Android and iOS).
 
-**Note**: Geofence conditions are not available under openLuup.
+> openLuup Users: Geofence conditions operate using data not available under openLuup, and so are not available on that platform.
 
 ### Operating Modes
 

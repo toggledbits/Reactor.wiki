@@ -1,7 +1,7 @@
 **PLEASE READ THE ENTIRETY OF THIS PAGE BEFORE REQUESTING SUPPORT**
 
 There are two "official" ways to get support:
-1. Start a new topic in the [Reactor board on the Vera forums](http://forum.micasaverde.com/index.php/board,93.0.html);
+1. Start a new topic in the [Reactor category on the Vera forums](https://community.getvera.com/c/plugins-amp-plugin-development/reactor);
 2. [Open an issue here on Github](https://github.com/toggledbits/Reactor/issues).
 
 When requesting support, please include the following:
@@ -21,4 +21,4 @@ An X-Y Problem occurs in support communications when problem X is hidden from th
 **When asking for help solving a problem using Reactor, tell me _generally_ what you are trying to accomplish, in addition to asking about any specific steps toward that goal you think you need.** That will help me and others make sure you get the best solution possible. There is often more than one way to do things, and knowing as much detail as possible also helps choose the most applicable.
 
 ## Suggestions
-Have a great idea for a feature? Let me know about in the [Reactor board on the Vera forums](http://forum.micasaverde.com/index.php/board,93.0.html).
+Have a great idea for a feature? Let me know about in the [Reactor category on the Vera forums](https://community.getvera.com/c/plugins-amp-plugin-development/reactor).

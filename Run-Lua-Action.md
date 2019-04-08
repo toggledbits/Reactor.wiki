@@ -12,7 +12,7 @@ In addition, the environment provides an override of the Lua print() function th
 ### Reactor Context
 Your script environment will have a global table named `Reactor` that contains information about the context in which your script is executing. The following subkeys are available in this table:
 
-* `reactor_id` - The device ID of the ReactorSensor in which the script is executing.
+* `id` - The device ID of the ReactorSensor in which the script is executing.
 * `groups` - A map in which the keys are group IDs and the values are group status objects describing the state of each condition group; each status object contains a boolean `state` indicating whether the group conditions are current met or not, and `since`, the timestamp of the last change to `state`.
 * `trip` - A map containing group status objects for those groups which last caused the ReactorSensor to trip;
 * `untrip` - A map containing group status objects for those groups which last caused the ReactorSensor to untrip;

@@ -1,4 +1,4 @@
-Welcome to the Reactor wiki!
+Welcome to the Reactor Wiki!
 
 Reactor is a plugin for Vera Home Automation systems that addresses the shortcomings in the built-in logic for triggering scenes and events, adding powerful, user-configurable logic to drive automation.
 
@@ -7,9 +7,10 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
 * [What is Reactor?](#what-is-reactor)
 * [What Can I Do with Reactor?](#what-can-i-do-with-reactor)
 * [Installation](Installation)
+* [Quick Start--Jump Right In!](Quick-Start)
 * [Configuration](Configuration_Overview)
   * [Conditions](Conditions)
-    * [Service Conditions](Service-Conditions)
+    * [Device State Conditions](Device-State-Conditions)
     * [House Mode Conditions](House-Mode-Conditions)
     * [Weekday Conditions](Weekday-Conditions)
     * [Date/Time Conditions](Date-Time-Conditions)
