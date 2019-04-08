@@ -15,4 +15,4 @@ of the condition, as these could create a "logic loop."
 > up your logic to not create such loops, as they may affect Reactor performance,
 > system performance, and system stability (such tight loops cause high CPU utilization
 > that may lead to crashes and/or reboots).
-> _"With great power comes great responsibility."_ --(many)[https://quoteinvestigator.com/2015/07/23/great-power/]
+> _"With great power comes great responsibility."_ --[many](https://quoteinvestigator.com/2015/07/23/great-power/)
