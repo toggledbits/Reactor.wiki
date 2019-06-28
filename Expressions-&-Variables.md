@@ -35,3 +35,13 @@ Expression results can be used in other expressions by simply referring to the v
 
 Expression results can also be used in the value fields of Conditions, and the parameters of Actions. This is where they are very powerful. For example, you can have an expression compute the desired brightness for a light at a certain time of day, then have an action use that brightness value when turning on a light 
 in response to conditions met. To use a variable in a condition or action, just surround its name in "curly braces", for example: `{brightness}`.
+
+## Exporting Result Values
+
+Exporting a variable/result makes it visible outside of the ReactorSensor that defines it. This is done by writing its value to a state variable of the same name on the ReactorSensor in the `urn:toggledbits-com:serviceId:ReactorValues` service.
+
+You'll likely find that most variables you create are only used within the context of the defining ReactorSensor; it is not necessary to export these values, since only that ReactorSensor references them. This includes any values created by interstitial variables created when breaking up complex expressions into smaller pieces/individual steps.
+
+Export a value when you have a device or service *outside the ReactorSensor* that needs to access the value, such as another ReactorSensor using it in a condition, or when using the dataMine/dataMine2 plugin to collect and graph the values.
+
+> NOTE: Prior to Reactor version 3.3, all variables were unconditionally exported. As of 3.3, exporting is user-configurable. The default for all *new* variables is *not exported*; however, in order to maintain backward compatibility with configurations created prior to 3.3, the default for all existing variables (i.e. those created in versions 3.2 and earlier) is *exported*.
