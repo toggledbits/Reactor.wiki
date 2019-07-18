@@ -16,8 +16,9 @@ If you think of the output of a condition (or group) as a logic waveform, the *O
 * **Latch** - This output mode causes the condition to hold in true state indefinitely, until it is reset by external stimulus. Latched conditions are reset by the following: 
    * if the latched condition is in an AND group with other conditions, the *false* transition of the parent group will reset the latched condition(s) in the group;
    * a "Reset Latched" action is run in an activity, either with the "All Groups" selector or the parent group of the latched condition selected;
-   * a "Restart" action is run on the Reactor sensor;
-   * The ReactorSensor untrips (root group goes *false*) when the `ResetLatchedOnUntrip` state variable is set 1.
+   * a "ClearLatched" action is run on the ReactorSensor;
+   * The ReactorSensor untrips (root group goes *false*) when the `ResetLatchedOnUntrip` state variable is set 1;
+   * the ReactorSensor is restarted (using the RS' control panel's "Restart" button or invoking a `Restart` action on the RS).
 
 ## Restrictions
 
