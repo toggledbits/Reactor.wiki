@@ -16,8 +16,3 @@ The `MaxUpdateRate` state variable sets the number of updates (e.g. responses to
 The `MaxChangeRate` state variable sets the number of *changes* (e.g. transitions between tripped/untripped states) allowed per minute before throttling kicks in. The default is 10.
 
 **Nota bene:** Arbitrarily setting these parameters to high numbers to effectively disable these checks is akin to putting black tape over the "Check Engine" light on your car's dashboard. You do so at your own peril. Generally speaking, if your device is being throttled even at the default values, some solid analysis of your logic is needed before making any changes.
-
-
-I’d have to see a Logic Summary and an explanation for how you approached your solution in order to go further, but just imagining something as straight-foward as controlling the garage lights suggests to me that something is amiss in your logic. It can be hard to see because the UI only updates about once every two seconds, but the “high change rate” message specifically suggests that something about your logic is making it trip and untrip rapidly in those transitions.
-
-By the way, the default limits for these values are very conservative. There’s a lot of room to up the limits if an application legitimately needs them higher. The relatively low default values are meant to apply to most typical use cases, but they can be changed on a per-RS basis. I strongly recommend investigating and understanding the reason for the message/throttling before tweaking these values, as just upping them to shut the warning off is akin to putting a black sticker over your car’s “check engine” light (and yes, I’ve seen people do this).
