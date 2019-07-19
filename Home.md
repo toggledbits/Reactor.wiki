@@ -28,6 +28,7 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
   * [Luup State Variables Tutorial](Luup-State-Variables-Tutorial)
 * [Status Display](Status-Display)
 * [Backup and Restore](Backup-&-Restore)
+* [Throttling](Throttling)
 * [Service](Service-Definition)
 * [How Do I...?](How-To)
 * [Support & Suggestions](Support-&-Suggestions)
