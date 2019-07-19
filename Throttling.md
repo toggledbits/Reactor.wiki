@@ -5,11 +5,11 @@ To prevent this from causing problems for your device and the system as a whole,
 * "high update rate": the devices that the RS is watching are changing frequently; the default limit for this is 30 times per minute;
 * "high change rate": the RS itself is being asked to trip and untrip too frequently; the default limit for this is 10 times per minute.
 
-When your RS is throttled, it stops running condition evaluations and activities for a short period, in an effort to let things settled down without overwhelming the system.
+When your RS is throttled, it stops running condition evaluations and activities for a short period, in an effort to let things settle down without overwhelming the system.
 
 ## Tuning
 
-There will be some cases where the above default limits are too conservative for perfectly valid logic and device conditions. You can tune each RS' throttling parameters individually. 
+There will be some cases where the default limits are too conservative for perfectly valid logic and device conditions. You can tune each RS' throttling parameters individually. 
 
 The `MaxUpdateRate` state variable sets the number of updates (e.g. responses to device changes) allowed per minute before throttling kicks in. The default is 30. 
 
