@@ -2,8 +2,8 @@ One of the risks of having free-form logic creation and the ability to watch and
 
 To prevent this from causing problems for your device and the system as a whole, Reactor "throttles" when the rate of updates or rate of state changes exceeds certain parameters. When this happens, you will see a message on the RS with one of two messages:
 
-“high update rate”: the devices that the RS is watching are changing frequently; the default limit for this is 30 times per minute;
-“high change rate”: the RS itself is being asked to trip and untrip too frequently; the default limit for this is 10 times per minute.
+* "high update rate": the devices that the RS is watching are changing frequently; the default limit for this is 30 times per minute;
+* "high change rate": the RS itself is being asked to trip and untrip too frequently; the default limit for this is 10 times per minute.
 
 When your RS is throttled, it stops running condition evaluations and activities for a short period, in an effort to let things settled down without overwhelming the system.
 
