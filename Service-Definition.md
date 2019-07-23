@@ -29,26 +29,50 @@ The "ResetRuntime" action, which takes no parameters, resets the "Runtime" and "
 `luup.call_action( "urn:toggledbits-com:serviceId:ReactorSensor", "ResetRuntime", { }, device_number )`
 
 ### RunScene
-The "RunScene" action is an analog to Vera's action of the same name, which runs a scene. When Reactor's RunScene is used, you get the benefits of Reactor's tracking of scene progress, and continuation of delayed scene groups across Luup reloads and reboots. That is, if Luup restarts, or Vera reboots due to a crash or power failure/restore, Reactor will resume running any delayed scene groups, on schedule (or immediately, in correct order, if the scheduled time passed during the event).
 
-`luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum=15 }, reactor_master_device_number )`
+The `RunScene` action is an analog to Vera's action of the same name, which runs a scene. Reactor's RunScene, however, can also run group activities in ReactorSensors, and gives you the benefits of Reactor's activity progress tracking, and continuity of delayed scene/activity groups across Luup reloads and reboots. That is, if Luup restarts, or Vera reboots due to a crash or power failure/restore, Reactor will resume running any delayed activity or Vera scene groups, on schedule (or immediately, in correct order, if the scheduled time passed during the event).
 
-You will note that the above RunScene action call is very similar to the Vera-native call, with two notable exceptions: (1) the service ID is different, and (2) the device number must be that of Reactor (rather than 0). It is intended to be as direct a replacement as possible.
+```
+-- Example 1: Run a Vera scene by number
+luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum=15 }, reactor_master_device_number )
 
-Reactor's RunScene action allows the SceneNum parameter to be a number, in which case it is the number of the scene, or a scene name. If a name is given, Reactor will use a case-insensitive match to find it, but it must otherwise match exactly. That is, if SceneNum is given as "My Scene" it will match "MY SCENE" and "My Scene" and "my scene" but not "myscene" (missing space between words) or "my scene 1" (extra characters).
+-- Example 2: Run a Vera scene by name
+luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum="Outdoor Off" }, reactor_master_device_number )
 
-Reactor's RunScene action will honor scene Lua wiht the standard Luup behavior: if a scene contains Lua, it will be run first. The return value of the Lua is expected to be a boolean, true or false, indicating if the remainder of the scene should be run (i.e. if true is returned by the scene Lua, the scene activity groups will be run, otherwise, they are skipped and the scene run is aborted). An extension to the standard Luup scene Lua behavior is that two variables, named reactor_device and reactor_ext_arg, will be in scope (non-nil). The reactor_device is the device number of the Reactor Sensor or Reactor that is causing the scene to run. The reactor_ext_arg is the value of the externalArgument option, if given (nil otherwise), further described below. Best practice for the use of these variables should include a test for their existence (i.e. whether they are nil or not); when scene Lua is run by a facility other than Reactor, they will not exist.
+-- Example 3: Run the true state activity for a ReactorSensor group using the group ID
+luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum="grp937c83.true" }, reactor_sensor_device_number )
 
-Reactor's RunScene also takes an additional "Options" argument, if you want to pass it. The sample below shows how the options are used. Currently, there is only one available option: stopPriorScenes and externalArgument.
+-- Example 4: Run the true state activity for a ReactorSensor group using the group name
+luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum="Night.true" }, reactor_sensor_device_number )
+```
 
-The stopPriorScenes option controls whether the current task list of running scenes is cleared before starting the new scene, or if the new scene is simply added to the list. By default (stopPriorScenes=false), Reactor will run every scene you ask it to (i.e. just add the new scene to its list of tasks), so if you call RunScene with 10 different scenes, Reactor will run all 10 scenes, including all their delayed activity groups. If you set the stopPriorScenes action to true, Reactor will stop execution of any and all prior scenes you've asked it to run, thus after such an action, the only scene running will be that requested in the last call.
+You will note that the first of the above RunScene action examples is very similar to the Vera-native call, with two notable exceptions: (1) the service ID is different (you use Reactor's service ID), and (2) the device number must be that of the Reactor master device or a ReactorSensor (rather than the Vera root device number 0). It is intended to be as direct a replacement as possible.
 
-`luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum=15, Options={ stopPriorScenes=true } }, reactor_device_number )`
+The `SceneNum` parameter can be a number (or string containing a number, e.g. "15") or a non-numeric string. It is interpreted like this:
+1. If a number or string containing a number, the value is assumed to be a Vera scene ID;
+2. If the string ends with `.true` or `.false`, it is assumed to refer to a ReactorSensor group activity;
+3. Otherwise, the action is assumed to be a Vera scene name (case-insensitive match)
+
+When specifying a ReactorSensor group activity in `SceneNum`, either the group ID or the group name may be used. For example, if the group with id *grp937c83* has name "Night", then the "is true" and "is false" state activities can be selected by specifying either the group ID or name with `.true` or `.false` appended, respectively. Examples three and four above show this--they would run the same activity in this case.
+
+Reactor's RunScene action honors Lua in Vera scenes with the standard Luup behavior: if a Vera scene contains Lua, it will be run first. If the scene Lua explicitly returns boolean *false*, the scene run is aborted (its actions are not run). Otherwise, the scene actions run after the Lua returns. That means that if the Lua returns nothing, `nil`, `true` or any value or type other than exactly boolean *false*, the return value is ignored and the actions run. 
+
+When a ReactorSensor group activity contains "Run Lua" actions, similar semantics are applied as that for Vera scenes. Each "Run Lua" action has the opportunity to prevent the remainder of the group activity from running by returning boolean *false*.
+
+Reactor's RunScene also takes an additional, optional "Options" parameter. The sample below shows how the options are used. Currently, there are only one available option: `stopPriorScenes`.
+
+The `stopPriorScenes` option controls whether the current task list of running scenes is cleared before starting the new scene, or if the new scene is simply added to the list. By default (`stopPriorScenes=false`), Reactor will run every scene you ask it to (i.e. just add the new scene to its list of tasks), so if you call RunScene with 10 different scenes, Reactor will run all 10 scenes, including all their delayed activity groups. If you pass the `stopPriorScenes` option as *true* on a call, however, Reactor will stop execution of any and all scenes started previously that are still running. Thus after such an action, the only scene running will be that requested in the last RunScene action call.
+
+`luup.call_action( "urn:toggledbits-com:serviceId:Reactor", "RunScene", { SceneNum=15, Options={ stopPriorScenes=true } }, reactor_device_num )`
+
+The `Options` parameter may also be passed as a JSON-encoded table (e.g. `"{ "stopPriorScenes": true }"`).
 
 ### AddSensor
-The "AddSensor" action (in service urn:toggledbits-com:serviceId:Reactor), which takes no parameters, creates a new ReactorSensor. This always causes a Luup reload (part of the process of creating a child device in Luup). It is not normally called directly--this action can be performed by using the "Add Sensor" button the Reactor root device's control panel.
+
+The "AddSensor" action (in service urn:toggledbits-com:serviceId:Reactor), which takes no parameters, creates a new ReactorSensor. This always causes a Luup reload (part of the process of creating a child device in Luup). It is not normally called directly--this action can be performed by using the "Add Sensor" button the Reactor root device's control panel. As of version 3.3, an optional `Count` parameter may also be passed to indicate how many sensors should be created at the same time (default: 1).
 
 ## State Variables
+
 A ReactorSensor acts like a "security sensor," implementing the majority of Vera's urn:micasaverde-com:serviceId:SecuritySensor1 service. The state variables "Armed," "Tripped," "ArmedTripped," "LastTrip," and "AutoUntrip" have their usual meanings and applications for this service.
 
 ReactorSensor's own state variables serve primarily two purposes: provide operational data that can be used externally, or modify behavior of the ReactorSensor. While those that provide data are generally safe to play with, those that modify behavior can have serious performance consequences, as the default behaviors of Reactor are considered "optimized" for the best balance of functionality and performance/stability. Altering Reactor's behaviors can have serious consequences, up to and including increasing Luup reloads and system crashes, so if you think you need to modify any of those variables, feel free to contact me and consult about your application--I'll be happy to guide you on the best way to meet your objectives.
