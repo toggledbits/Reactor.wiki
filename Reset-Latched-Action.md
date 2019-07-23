@@ -1,0 +1,1 @@
+The _Reset Latched_ activity resets any latched conditions in the specified group of a ReactorSensor (the current ReactorSensor or another), or in all groups.

@@ -6,8 +6,10 @@ The following action types are available in Reactor Activities:
 * [Device Action](Device-Action) - Run an action on a device (e.g. turn a light on or off, change dimming level or thermostat mode, etc.);
 * [Run Lua](Run-Lua-Action) - Run a Lua script;
 * [Run Scene](Run-Scene-Action) - Run a Vera scene;
+* [Run Activity](Run-Activity-Action) - Start another group's activity;
 * [Delay](Delay-Action) - Delay execution of subsequent actions in the activity;
 * [Change House Mode](Change-House-Mode-Action) - Change the current house mode;
+* [Reset Latched](Reset-Latched-Action) - Reset latched conditions in a group
 * [Comment](#comment-action) - A comment to help you document your activity.
 
 ## Activities and Action Execution
