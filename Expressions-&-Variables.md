@@ -45,3 +45,6 @@ You'll likely find that most variables you create are only used within the conte
 Export a value when you have a device or service *outside the ReactorSensor* that needs to access the value, such as another ReactorSensor using it in a condition, or when using the dataMine/dataMine2 plugin to collect and graph the values.
 
 > NOTE: Prior to Reactor version 3.3, all variables were unconditionally exported. As of 3.3, exporting is user-configurable. The default for all *new* variables is *not exported*; however, in order to maintain backward compatibility with configurations created prior to 3.3, the default for all existing variables (i.e. those created in versions 3.2 and earlier) is *exported*.
+
+To export a value, check the "export" icon button in the variable's tools. When a variable/expression is exported, its "export" button is highlighted green.
+![The "Runtime" variable is marked for export](images/exported-variable.png)

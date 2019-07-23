@@ -22,8 +22,10 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
     * [Device Action](Device-Action)
     * [Run Lua](Run-Lua-Action)
     * [Run Scene](Run-Scene-Action)
+    * [Run Activity](Run-Activity-Action) - Start another group's activity;
     * [Delay](Delay-Action)
     * [Change House Mode](Change-House-Mode-Action)
+    * [Reset Latched](Reset-Latched-Action) - Reset latched conditions in a group
     * [Comment](Activities#comment-action)
   * [Luup State Variables Tutorial](Luup-State-Variables-Tutorial)
 * [Status Display](Status-Display)
