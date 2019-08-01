@@ -13,6 +13,7 @@ Version 1.x of Reactor could only run Vera scenes, it didn't have Activities. If
 The RunScene action uses Reactor's internal scene runner to run the Vera scene. This has some advantages (delayed scene groups survive reloads/reboots, for example), but also some minor limitations:
 1. The scene's "last run" timestamp is not updated;
 2. If the scene also has assigned notifications, these will not be run (there is no facility in the Luup API for Reactor to launch these notifications).
+3. In any scene Lua, global variables (including functions) defined in Startup Lua (the Lua code that you may specify to be executed at system startup) are not visible in the execution environment of scene Lua when a scene is run in Reactor. This is an important but rare circumstance that will only apply to some users, and arises because of Luup's (prudent) security in keeping the plugin environment walled off from the core system environment.
 
 You can get around these limitations by not using the RunScene action, and instead using Vera's native scene runner by doing a "RunScene" action (in service HomeAutomationGateway1) on the root Vera device.
 
