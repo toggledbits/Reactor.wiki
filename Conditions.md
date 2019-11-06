@@ -23,6 +23,7 @@ A group may thus contain other groups, or conditions. Conditions are the fundame
 There are currently eight different condition types:
 * [Device State](Device-State-Conditions) - Test the various states of devices (e.g. light on/off, volume level, motion detected);
 * [Group State](Group-State-Conditions) - Test the status of another group in this or another ReactorSensor;
+* [Expression Variable](Expression-Variable-Conditions) - Tests the value of an expression variable;
 * [Date/Time](Date-Time-Conditions) - Test the current date and time;
 * [Day of Week](Weekday-Conditions) - Test the current day;
 * [Sunrise/Sunset](Sunrise-Sunset-Conditions) - Test the current time against dawn and disk;
