@@ -28,6 +28,7 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
     * [Delay](Delay-Action)
 	* [Notify](Notify-Action)
     * [Change House Mode](Change-House-Mode-Action)
+	* [Set Variable](Set-Variable-Action)
     * [Reset Latched](Reset-Latched-Action)
     * [Comment](Activities#comment-action)
   * [Luup State Variables Tutorial](Luup-State-Variables-Tutorial)
@@ -36,6 +37,8 @@ Reactor is a plugin for Vera Home Automation systems that addresses the shortcom
 * [Throttling](Throttling)
 * [Service](Service-Definition)
 * [How Do I...?](How-To)
+  * [Simplifying Logic](Simplifying-Logic)
+  * [Modular Logic](Modular-Logic)
 * [Support & Suggestions](Support-&-Suggestions)
 * [Donate to the Project](#donate-to-the-project)
 
