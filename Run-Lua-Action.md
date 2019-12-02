@@ -13,7 +13,8 @@ In addition, the environment provides an override of the Lua print() function th
 Your script environment will have a global table named `Reactor` that contains information about the context in which your script is executing. The following subkeys are available in this table:
 
 * `id` - The device ID of the ReactorSensor in which the script is executing.
-* `groups` - A map in which the keys are group IDs and the values are group status objects describing the state of each condition group; each status object contains a boolean `state` indicating whether the group conditions are current met or not, and `since`, the timestamp of the last change to `state`.
+* `groups` - A map (table) containing the current evaluation state of all groups in the ReactorSensor. The key is the group ID. Each element of the table is itself a table (referred to here as a *status object*) with the following keys: `id` (the group ID), `state` (boolean true/false, the current state), `since` (Unix timestamp of the last evaluation state change), `changed` (boolean true/false, *true* if the `state` changed immediately prior to this run of the Lua fragment). Ex: `local groupstate = Reactor.groups.grp2734ana3.state`
+* `conditions` - Like `groups`, but for conditions. The keys are condition IDs. The elements have the same structure as `groups` above, with the addition of two values: `currentvalue` (the current value of the test condition that led to the state), and `priorvalue` (the prior value of the test condition). For example, for a "Device State" condition testing a temperature sensor's current temperature, these values will be the temperatures read/used in the operation.
 * `trip` - A map containing group status objects for those groups which last caused the ReactorSensor to trip;
 * `untrip` - A map containing group status objects for those groups which last caused the ReactorSensor to untrip;
 * `script` - The internal name of the running script (for debug purposes);

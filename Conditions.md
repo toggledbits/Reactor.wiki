@@ -1,14 +1,19 @@
 _Conditions_ are the core of Reactor's programmable logic. It's hard to imagine a useful ReactorSensor that doesn't have at least one condition. A condition is a logic test that Reactor will perform, so in order to make Reactor do something, you have to have at least one condition to test something.
 
-Conditions are organized into one or more _condition groups_. All ReactorSensors contain a group called the _root group_, and it is the group that contains all other groups and conditions. You may create as many condition groups as you need. Each condition group has an associate *logic operation* (AND, OR, or XOR), and the state of the group is the result of that operation performed on the conditions within in:
+Conditions are organized into one or more _condition groups_. All ReactorSensors contain a group called the _root group_, and it is the group that contains all other groups and conditions. The state of the ReactorSensor overall (its _tripped state_) is also determined by the state of the root group. When the root group is true, the ReactorSensor will be tripped; it is untripped otherwise. 
+
+You may create as many condition groups as you need. Groups can be nested--you can create groups within groups. This allows very complex logic conditions to be created. When writing a logic operation out, such as `( (A OR B OR C) AND (D OR E) AND NOT F )`, the parentheses are groups, so in structuring your conditions in Reactor, it may be helpful to write out your logic in this way before launching into the Conditions editor.
+
+Each condition group has an associate *logic operation*, and the state of the group is the result of that operation performed on the results of the conditions within it:
 * `AND` - All conditions in the group must be *true* for the group state to be *true*;
-* `OR` - Any condition (one or more) in the group must be *true* for the group state to be *true*;
+* `OR` - Any condition (one or more) in the group must be *true* for the group state to be *true*; the group is only *false* when *all* of its conditions are *false*;
 * `XOR` - Exactly one of the conditions in the group must be *true* for the group state to be *true*; if none or more than one are *true*, the group state is *false*;
-* `NUL` - The group state is *null*, which means it does not make a contribution to the logic state of its parent group.
+* `NOT` - Invert the result of AND/OR/XOR;
+* `NUL` - The group state is *null*, which means it does not make a contribution to the logic state of its parent group; logic elements within the NUL group still evaluate and generate results, however, so subgroups of a NUL group can have Activities.
 
-The last group operator, `NUL`, is intended to be used with [modular logic](Modular-Logic). It is intended to allow you to make condition groups that may referred to by other conditions, but do not pass their own state upward. It has a similar effect to disabling the group, in that disabled groups are treated as if they did not exist, except that disabled groups do not run their condition contents, where `NUL` groups still evaluate all of their conditions.
+The last group operator, `NUL`, is intended to be used to create [modular logic](Modular-Logic). It allows you to make condition groups that may referred to by other conditions, but do not pass their own state upward. It has a similar effect to disabling the group, in that disabled groups do not affect their parent's state, but disabled groups also do not run their condition contents (including subgroups), where `NUL` groups can still evaluate all of their conditions and subgroups and launch activities.
 
-As of Reactor 3.0, groups can be nested. This allows very complex logical conditions to be created. The state of the ReactorSensor overall (its _tripped state_) is determined by the state of the root group.
+In addition to each condition's specific test operation, most condition types have [condition options](Condition-Options) that can be used to further modify their evaluation state, or restrict when the condition is true (for example, only after the test condition has been met for a period of time, or a number of times within a period of time, or in sequence following another condition). See [Condition Options](Condition-Options) for full details.
 
 ## Creating and Organizing Groups and Conditions
 To create a group, one simply clicks on the "New Group" icon at the bottom of the root group or another existing group. The new group will be created as a child of that group. When you create a new group, it will be a default name that is the same as its group ID. You can change the name by clicking on the name in the group's header and entering the new name. Click outside the input field to save the new group name.
@@ -45,3 +50,9 @@ Reactor itself, then, behaves similarly to conditions and groups. Once tripped b
 As of Reactor 3.0, each group can have its own _activities_, a list of actions to be performed when the group state changes. This sets the stage for [creating modular logic](Modular-Logic).
 
 > TIP: Keep this simple rule in mind when creating your logic: group activities and triggers are only fired when there is a _change_ in logical state (_true_ to _false_ or _false_ to _true_).
+
+## Simplifying Your Logic
+
+You'll find your logic can get quite complex pretty quickly, especially when you start adding details and tweaks. You'll often find you even need to completely restructure your logic, as the addition of one more element is a straw that breaks the proverbial camel's back and either makes your logic too complex to understand, or is simply structured in a way that prevents you from easily adding the new conditions to handle the case.
+
+Without going into detail here, there are two additional sections of this Wiki that help you make your logic simpler and therefore more supportable: [Simplifying Logic Expressions](Simplifying-Logic) and [Creating Modular logic](Modular-Logic).
