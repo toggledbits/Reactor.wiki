@@ -8,6 +8,7 @@ The following action types are available in Reactor Activities:
 * [Run Scene](Run-Scene-Action) - Run a Vera scene;
 * [Run Activity](Run-Activity-Action) - Start another group's activity;
 * [Delay](Delay-Action) - Delay execution of subsequent actions in the activity;
+* [Notify](Notify-Action) - Send a notification;
 * [Change House Mode](Change-House-Mode-Action) - Change the current house mode;
 * [Reset Latched](Reset-Latched-Action) - Reset latched conditions in a group
 * [Comment](#comment-action) - A comment to help you document your activity.
