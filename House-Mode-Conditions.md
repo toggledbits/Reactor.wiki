@@ -1,4 +1,4 @@
-House mode conditions allow you to react in two ways: when the house mode becomes any of a selected set of modes (e.g. when the house mode becomes "Away" or "Vacation"), or to a transition between two specific modes (e.g. when the house mode transitions from "Away" to "Home").
+**The Reactor documentation has moved here:**
+[https://www.toggledbits.com/static/reactor/docs/](https://www.toggledbits.com/static/reactor/docs/)
 
-### Limitations
-House mode changes are posted to the above-mentioned storage when any change delay completes. Reactor does not "anticipate" a house mode change (i.e. you don't know when the delay period starts).
+Please bookmark the above link and remove the bookmark for this Wiki.

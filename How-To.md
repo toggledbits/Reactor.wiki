@@ -1,1 +1,4 @@
-This section is the repository for various "how-to's" and recipes for doing common things with Reactor. Make a contribution!
+**The Reactor documentation has moved here:**
+[https://www.toggledbits.com/static/reactor/docs/](https://www.toggledbits.com/static/reactor/docs/)
+
+Please bookmark the above link and remove the bookmark for this Wiki.

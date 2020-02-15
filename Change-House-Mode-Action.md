@@ -1,3 +1,4 @@
-The *Change House Mode* action won't surprise anybody with its behavior: it changes the house mode to the selected mode.
+**The Reactor documentation has moved here:**
+[https://www.toggledbits.com/static/reactor/docs/](https://www.toggledbits.com/static/reactor/docs/)
 
-All of the usual Vera/Luup semantics applicable to changing the house mode (delays, etc) will apply. This action does nothing special, it just acts as a shortcut to a device action against the controller itself.
+Please bookmark the above link and remove the bookmark for this Wiki.
